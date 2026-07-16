@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "users": {
+    "neikiri": {
+      "badges": [
+        {
+          "icon": "🛠",
+          "name": {
+            "cs": "Vývojář systému",
+            "en": "System Developer"
+          },
+          "color": "#e74c3c"
+        }
+      ]
+    },
+    "jstoklasa": {
+      "badges": [
+        {
+          "icon": "🛠",
+          "name": {
+            "cs": "Vývojář systému",
+            "en": "System Developer"
+          },
+          "color": "#e74c3c"
+        }
+      ]
+    }
+  }
+}
