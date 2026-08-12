@@ -2,6 +2,7 @@
   "version": 1,
   "users": {
     "neikiri": {
+      "devtools": true,
       "badges": [
         {
           "icon": "🛠",
@@ -14,6 +15,7 @@
       ]
     },
     "jstoklasa": {
+      "devtools": true,
       "badges": [
         {
           "icon": "🛠",
