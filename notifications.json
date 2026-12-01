@@ -1,0 +1,187 @@
+{
+  "$schema_note": "Schema proposal for neikiri/cms-badge-registry/notifications.json (parsed by includes/admin-notifications.php). Unknown top-level keys starting with _ are ignored by the CMS parser.",
+  "_schema": {
+    "version": "Required integer (must be 1).",
+    "notifications": "Required array of notification objects.",
+    "notification_fields": {
+      "id": "Required unique slug (^[a-zA-Z0-9._-]{1,100}$). Used to track per-user read/dismissed state.",
+      "enabled": "Optional boolean (default: true). Set false to hide without removing the entry.",
+      "type": "Optional string: 'info' | 'success' | 'warning' | 'danger' | 'announcement' (default: 'info').",
+      "icon": "Optional Font Awesome 6 classes (e.g. 'fa-solid fa-rocket'). Defaults to icon matching `type`.",
+      "category": "Optional short category tag (max 40 chars), e.g. 'checklist', 'system', 'release', 'security'.",
+      "badge": "Optional short pill label (string or {cs, en, de} map), e.g. 'Checklist' or 'Důležité'.",
+      "title": "Required notification title (string or {cs, en, de} map).",
+      "summary": "Optional short preview text displayed in the header notification dropdown (string or {cs, en, de} map).",
+      "message": "Optional full multi-line body displayed in the detail modal (string or {cs, en, de} map).",
+      "items": "Optional array of structured detail/checklist rows: { text, link_label, url, permission?, icon?, done? }. Relative `url` values (like 'admin/settings?section=general') are dynamically prefixed with SITE_URL.",
+      "checkable_items": "Optional boolean (default: true). Enables interactive per-user checklist checkboxes with local progress tracking inside the detail modal.",
+      "actions": "Optional array of modal footer/body CTA buttons: { label, url, style?: 'primary'|'secondary'|'danger', external?: bool }.",
+      "roles": "Optional array of allowed role slugs (e.g. ['superadmin', 'admin', 'editor']). Empty or ['*'] targets all admin roles.",
+      "exclude_roles": "Optional array of role slugs excluded even when `roles` is ['*'].",
+      "usernames": "Optional array of specific CMS usernames (empty = all users matching roles).",
+      "permissions": "Optional array of permission slugs (e.g. ['manage_settings']).",
+      "require_all_permissions": "Optional boolean (default: false). If true, user must have all listed permissions; otherwise any one.",
+      "site_hosts": "Optional array of domain patterns (e.g. ['novea.cz', '*.novea.cz']). Empty = all CMS installations.",
+      "min_cms_version": "Optional minimum CMS_VERSION (e.g. '5.0.0').",
+      "max_cms_version": "Optional maximum CMS_VERSION.",
+      "release_channels": "Optional array of CMS release channels: ['dev', 'alpha', 'beta', 'rc', 'stable'].",
+      "starts_at": "Optional ISO-8601 start datetime (e.g. '2026-12-01T00:00:00+01:00').",
+      "expires_at": "Optional ISO-8601 expiration datetime.",
+      "dismissible": "Optional boolean (default: true). When false, users cannot remove this notification from their list.",
+      "mark_read_on_open": "Optional boolean (default: true). Marks notification read automatically when modal is opened.",
+      "allow_mark_read": "Optional boolean (default: true). Allows marking as read individually or via 'Mark all as read'.",
+      "count_in_badge": "Optional boolean (default: true). Counts toward the top-bar bell badge while unread.",
+      "pinned": "Optional boolean (default: false). Keeps the notification pinned at the top of the list.",
+      "priority": "Optional integer (default: 0). Higher values sort first.",
+      "created_at": "Optional display date string (e.g. '2026-12-01').",
+      "updated_at": "Optional display update date string."
+    }
+  },
+  "version": 1,
+  "notifications": [
+    {
+      "id": "novea-prelaunch-info",
+      "enabled": true,
+      "type": "warning",
+      "icon": "fa-solid fa-rocket",
+      "category": "checklist",
+      "badge": {
+        "cs": "Před spuštěním",
+        "en": "Pre-launch",
+        "de": "Vor dem Start"
+      },
+      "title": {
+        "cs": "Informace před oficiálním spuštění Novea webu",
+        "en": "Information before the official launch of the Novea website",
+        "de": "Informationen vor dem offiziellen Start der Novea-Website"
+      },
+      "summary": {
+        "cs": "Kontrolní seznam kroků a nastavení před ostrým spuštěním webu.",
+        "en": "Checklist of configuration steps before going live.",
+        "de": "Checkliste der Schritte vor dem offiziellen Livegang."
+      },
+      "message": {
+        "cs": "Před oficiálním spuštěním webu prosím projděte a ověřte následující položky v administraci:",
+        "en": "Before launching the website officially, please review and verify the following administration sections:",
+        "de": "Bitte prüfen und verifizieren Sie vor dem offiziellen Start der Website folgende Bereiche in der Administration:"
+      },
+      "items": [
+        {
+          "text": {
+            "cs": "Upravit základní nastavení webu podle potřeby",
+            "en": "Adjust general website settings as needed",
+            "de": "Allgemeine Website-Einstellungen nach Bedarf anpassen"
+          },
+          "link_label": {
+            "cs": "Systém > Nastavení > Obecné nastavení",
+            "en": "System > Settings > General settings",
+            "de": "System > Einstellungen > Allgemeine Einstellungen"
+          },
+          "url": "admin/settings?section=general",
+          "icon": "fa-solid fa-sliders"
+        },
+        {
+          "text": {
+            "cs": "Nastavit poštovní server",
+            "en": "Configure the mail server",
+            "de": "Mailserver konfigurieren"
+          },
+          "link_label": {
+            "cs": "Systém > Nastavení > Poštovní server (SMTP)",
+            "en": "System > Settings > Mail server (SMTP)",
+            "de": "System > Einstellungen > Mailserver (SMTP)"
+          },
+          "url": "admin/settings?section=smtp",
+          "icon": "fa-solid fa-server"
+        },
+        {
+          "text": {
+            "cs": "Nastavit obchod",
+            "en": "Configure the e-shop",
+            "de": "Shop einrichten"
+          },
+          "link_label": {
+            "cs": "Obchod > Nastavení",
+            "en": "E-shop > Settings",
+            "de": "Shop > Einstellungen"
+          },
+          "url": "admin/eshop-settings",
+          "icon": "fa-solid fa-store"
+        },
+        {
+          "text": {
+            "cs": "Nastavit šablony emailů",
+            "en": "Configure email templates",
+            "de": "E-Mail-Vorlagen konfigurieren"
+          },
+          "link_label": {
+            "cs": "Systém > E-maily",
+            "en": "System > Emails",
+            "de": "System > E-Mails"
+          },
+          "url": "admin/emails",
+          "icon": "fa-solid fa-envelope"
+        },
+        {
+          "text": {
+            "cs": "Zapnout statistiky návštěvnosti",
+            "en": "Enable traffic statistics",
+            "de": "Besucherstatistiken aktivieren"
+          },
+          "link_label": {
+            "cs": "Systém > Statistiky > Návštěvnost",
+            "en": "System > Statistics > Traffic",
+            "de": "System > Statistiken > Besucher"
+          },
+          "url": "admin/statistics?section=traffic",
+          "icon": "fa-solid fa-chart-line"
+        },
+        {
+          "text": {
+            "cs": "Zkontrolovat nastavení registrací uživatelů",
+            "en": "Verify user registration settings",
+            "de": "Einstellungen für Benutzerregistrierung prüfen"
+          },
+          "link_label": {
+            "cs": "Systém > Nastavení > Registrace a aktivace",
+            "en": "System > Settings > Registration & activation",
+            "de": "System > Einstellungen > Registrierung & Aktivierung"
+          },
+          "url": "admin/settings?section=registration",
+          "icon": "fa-solid fa-user-check"
+        },
+        {
+          "text": {
+            "cs": "Ověřit platnost obsahu stránek Obchodní podmínky, Ochrana osobních údajů, Informace o Cookies",
+            "en": "Verify content validity of Terms & Conditions, Privacy Policy, and Cookie Policy pages",
+            "de": "Inhalte der Seiten AGB, Datenschutz und Cookie-Informationen prüfen"
+          },
+          "link_label": {
+            "cs": "Obsah > Stránky",
+            "en": "Content > Pages",
+            "de": "Inhalt > Seiten"
+          },
+          "url": "admin/pages",
+          "icon": "fa-solid fa-file-contract"
+        }
+      ],
+      "roles": [
+        "superadmin",
+        "admin"
+      ],
+      "exclude_roles": [],
+      "usernames": [],
+      "permissions": [],
+      "require_all_permissions": false,
+      "site_hosts": [],
+      "checkable_items": true,
+      "dismissible": false,
+      "mark_read_on_open": true,
+      "allow_mark_read": true,
+      "count_in_badge": true,
+      "pinned": true,
+      "priority": 100,
+      "created_at": "2026-12-01"
+    }
+  ]
+}
