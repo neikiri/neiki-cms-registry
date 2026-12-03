@@ -173,7 +173,7 @@
       "usernames": [],
       "permissions": [],
       "require_all_permissions": false,
-      "site_hosts": ['novea.neikiri.dev'],
+      "site_hosts": ["novea.neikiri.dev"],
       "checkable_items": true,
       "dismissible": false,
       "mark_read_on_open": true,
